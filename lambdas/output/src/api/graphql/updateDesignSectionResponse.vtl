@@ -1,0 +1,25 @@
+DESIGN_SECTION_MAP
+MAP_BATCH_RESULT_DYNAMO_GQL
+RESPONSE_STASH_MODEL_RESULTS
+#if( $ctx.info.fieldName == "updateDesignPageSections" )
+  ## submit the SQS request to update the thumbnail. 
+  ## shove pageSection results into DesignPage.pageSections.
+  $util.qr($ctx.stash.result.DesignPage.put('pageSections', []))
+  $util.qr($ctx.stash.result.DesignPage.put("editorType", $ctx.stash.result.DesignDetails.editorType))
+  #foreach( $pageSection in $ctx.stash.result.DesignSection.items )
+    $util.qr($ctx.stash.result.DesignPage.pageSections.add($pageSection))
+  #end
+  #if( $ctx.stash.result.DesignPage.pageSections.size() >= 1 )
+    #if( $util.isNullOrEmpty($ctx.stash.stateMachine.finalize) )
+      $util.qr($ctx.stash.stateMachine.put("finalize", {}))
+    #end
+    #if( $util.isNullOrEmpty($ctx.stash.stateMachine.finalize.sqsSendMessage) )
+      $util.qr($ctx.stash.stateMachine.finalize.put("sqsSendMessage", []))
+    #end
+    #set( $sendSqsMessage = {
+      "queueName": "design_generate_page_thumbnail",
+      "message": $ctx.stash.result.DesignPage
+    })
+    $util.qr($ctx.stash.stateMachine.finalize.sqsSendMessage.add($sendSqsMessage))
+  #end
+#end

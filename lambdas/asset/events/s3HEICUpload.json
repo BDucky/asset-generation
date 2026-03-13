@@ -1,0 +1,38 @@
+{
+  "Records": [
+    {
+      "eventVersion": "2.1",
+      "eventSource": "aws:s3",
+      "awsRegion": "us-east-1",
+      "eventTime": "2021-05-26T21:48:03.247Z",
+      "eventName": "ObjectCreated:Put",
+      "userIdentity": {
+        "principalId": "AWS:AIDAQ3HL4HSWKIDBEEML5"
+      },
+      "requestParameters": {
+        "sourceIPAddress": "3.236.79.96"
+      },
+      "responseElements": {
+        "x-amz-request-id": "7HAENST7FZ3349E1",
+        "x-amz-id-2": "z0ijYB8hYxCp3aMaZZc8tA5TlceBHBAmwfIbH7mNdpAkGOy5xIOJa7aaRugiNKuNTH7rN5ZYLm/xwSXUDkF3VySWtlR9EjR/"
+      },
+      "s3": {
+        "s3SchemaVersion": "1.0",
+        "configurationId": "s3UploadHandler",
+        "bucket": {
+          "name": "corjl-user-upload-template",
+          "ownerIdentity": {
+            "principalId": ""
+          },
+          "arn": "arn:aws:s3:::corjl-user-upload-template"
+        },
+        "object": {
+          "key": "uploads/IMG_0702.HEIC",
+          "size": 2797885,
+          "eTag": "341604b4fced8cc76b8714d08d30b04e",
+          "sequencer": "0060AEC21CEACF48FD"
+        }
+      }
+    }
+  ]
+}

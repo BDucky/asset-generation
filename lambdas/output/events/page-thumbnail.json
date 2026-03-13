@@ -1,0 +1,20 @@
+{
+  "Records": [
+    {
+      "messageId": "391b4c51-bcf9-425e-8fc0-e78d2c595ca2",
+      "receiptHandle": "AQEB5p7aBcldU3yZN6zaxUrk+jS0HZe5rvhIAT9envsR/oOjqECtBzJJASuRPv1f/UqySazx1IscA/4FONE2UquN9PtWR23jlxYuZ3o3bpjyIB5vmMV1RWbAEIcodPu9J+eAjwiDaCzYW8GwBZIBR0WRNsofF92D9vDXmZbqfO0An4A5riu47NmcgeKnQQv/fggrYPi2YTVF+U4cqiQSNgAHonShm6y4VNhCYr4PUZCSq3QCn4oWYtdtiSVcCtrlpYFe72UqDf+dBqCaEafKYy6B+qZ5wgcmx/fjGgVSmgcI4LNfwlpx3l2J4DayVyd/PbquW3x38nSbhJOHQ1pDAYUSOgmITNoTCtLPN7y5NvSoICWrhgw5xrvep1f62ibyYHzeEFvepCIvMonPY1knn3EV2w==",
+      "body": "{\"sectionHeight\":2100,\"displayPageBleed\":false,\"pageId\":\"1\",\"pageHeight\":2100,\"version\":\"0\",\"pageWidth\":1500,\"orgId\":\"G01H0N10DJTJX2MJE23MWPQ2RFV\",\"createdAt\":\"2023-05-20T15:14:38.186Z\",\"sectionWidth\":1500,\"pageRows\":1,\"pageBleed\":\"37.5\",\"designId\":\"D01H0WVM6ZE8R0NSEPAGY8DE6YX\",\"pageColumns\":1,\"updatedAt\":\"2023-05-20T15:14:38.186Z\",\"pageSections\":[{\"createdAt\":\"2023-05-20T15:14:38.186Z\",\"payload\":\"k5NZ7023M6M4ozvQ9dp7rzoX1lQmimdXo6kwtAxp9WlSV1riL5veyh7X1QQnM/FLBB8MEloRRhk08oL4LHaUWyyddID5rBbQyxKq//MANKlS7r2bThJAyEZqCQre9lOKgtriHTjP9788N5BWIgzx4t/EJbhM2mwVMyxkVEBORIBl5DDfnZ3MV0wSo/93XKt1xWihdejM246yI3ucx20iSGRd8XFz1oXwjHZPm4y39Oj36vXkgxttBJ4tp8jZwOSKeZJIaYxQJE9IlQuqYFx2jBhZjx50Dq/LyT9npK0NUdlMUNinnCESoKyEaEZLqPbf2FImebmhZb8insLozGezfHNgFOVoi3DrOMpHYSqi2JcjaVBmr1QebTy6zKft8HfYOKL0VogN+lg4BiHPXwSj4f5qLxPGICqC7/MXglGJ5DokWSD7XKeI0c34Ahycsu+NEIgEHAcTGe7mQvy45COwG+JqFARDyrlM7ONRSQN6/bAM55xEMGTqTbkF9XdxJrUxhMW9W1I43zD41lSdEnO1gsFTrb/HaZeqSya9IIUI30vVFYk/qRqOPeUnph74wMGjjRod9l6DCk2LcwhnkIO91mV0AF4rcksZZaZuNA7SCXXD4nspr78b+XdEBAVapKXQZB0A6i3+fli3sKTe+ew0swGslJmDV7zb382d+uA5BXnHdh3WHpgYVBfjPlUO3nTsaGjjYdqVmkTapxCFW/Dt2Ge5j+mN2WEACOAOK1F1Hx9nPRDLmNOSDFOveMsjfmsspRNRNrVc+3k5OPPH8VJ5Lg==\",\"__typename\":\"DesignSection\",\"designId\":\"D01H0WVM6ZE8R0NSEPAGY8DE6YX\",\"chunk\":\"1\",\"section\":\"1\",\"pageId\":\"1\",\"version\":\"0\",\"orgId\":\"G01H0N10DJTJX2MJE23MWPQ2RFV\",\"updatedAt\":\"2023-05-23T06:38:49.750Z\"}],\"editorType\":\"CANVAS\"}",
+      "attributes": {
+        "ApproximateReceiveCount": "1",
+        "SentTimestamp": "1606775705733",
+        "SenderId": "AIDAJE36WY7RPYZTFPTFC",
+        "ApproximateFirstReceiveTimestamp": "1606775705735"
+      },
+      "messageAttributes": {},
+      "md5OfBody": "d0ec3083396ea9610745d1c939e0d27e",
+      "eventSource": "aws:sqs",
+      "eventSourceARN": "arn:aws:sqs:us-west-2:326619436654:CorjlChromium-Prod",
+      "awsRegion": "us-west-2"
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "Records": [
+    {
+      "eventVersion": "2.1",
+      "eventSource": "aws:s3",
+      "awsRegion": "us-west-2",
+      "eventTime": "2023-05-20T11:39:36.902Z",
+      "eventName": "ObjectCreated:Put",
+      "userIdentity": {
+        "principalId": "AWS:AROAUJQRZ3U4JP63DHKAI:CognitoIdentityCredentials"
+      },
+      "requestParameters": {
+        "sourceIPAddress": "115.79.139.210"
+      },
+      "responseElements": {
+        "x-amz-request-id": "7M4J0BJ5E560GQV9",
+        "x-amz-id-2": "YYRS5MlBjzhHUZm2VQE1HJJTXJj9FE3WJXfGgXfqSabU/7p+2ZuBxYcfzmXP70XwM+kE3uxHagFTOUnKvfO2lYkRrILcrmr7"
+      },
+      "s3": {
+        "s3SchemaVersion": "1.0",
+        "configurationId": "tf-s3-lambda-20230519144919024600000001",
+        "bucket": {
+          "name": "corjl-user-upload-dev",
+          "ownerIdentity": {
+            "principalId": "ACJTN3QLBRFZL"
+          },
+          "arn": "arn:aws:s3:::corjl-user-upload-dev"
+        },
+        "object": {
+          "key": "uploads/us-west-2%3A5e91a5de-a260-40f4-97eb-0d64df3f4c41/uploads/graphic/btdt-boho-corjl-been-there-01.svg",
+          "size": 18514,
+          "eTag": "a38d0a78c25ef52972722af44648ed2d",
+          "sequencer": "006468B178D634EA39"
+        }
+      }
+    }
+  ]
+}

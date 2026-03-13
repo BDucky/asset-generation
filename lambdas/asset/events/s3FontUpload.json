@@ -1,0 +1,39 @@
+{
+  "Records": [
+      {
+          "eventVersion": "2.1",
+          "eventSource": "aws:s3",
+          "awsRegion": "us-west-2",
+          "eventTime": "2022-11-23T02:47:26.825Z",
+          "eventName": "ObjectCreated:Put",
+          "userIdentity": {
+              "principalId": "AWS:AIDAUBXRWHMT373JSWQUK"
+          },
+          "requestParameters": {
+              "sourceIPAddress": "115.79.139.210"
+          },
+          "responseElements": {
+              "x-amz-request-id": "T75Q1AYAC79WF2RS",
+              "x-amz-id-2": "kYvj2HT7ldlhJQS2I4ljqeV60sL8nHlEWIjXQ5S8Wk2aPsYSBn4cB1OkWyXTob3exoFe0lggurgPlH30fGDiWz3XsKCBY41g"
+          },
+          "s3": {
+              "s3SchemaVersion": "1.0",
+              "configurationId": "Asset Uploads Handeling",
+              "bucket": {
+                  "name": "local.corjl.com",
+                  "ownerIdentity": {
+                      "principalId": "A3J8JG8RPDV3XW"
+                  },
+                  "arn": "arn:aws:s3:::local.corjl.com"
+              },
+              "object": {
+                  "key": "upload/Reach+Story.ttf",
+                  "size": 29920,
+                  "eTag": "832e976dafa70933f7dbc8b90f34b3ae",
+                  "versionId": "cAv2OaP2lsGz.5rsan4gqhy8.LFOPt28",
+                  "sequencer": "00637D89BEC5043C70"
+              }
+          }
+      }
+  ]
+}

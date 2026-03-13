@@ -1,0 +1,38 @@
+{
+  "Records": [
+    {
+      "eventVersion": "2.1",
+      "eventSource": "aws:s3",
+      "awsRegion": "us-west-2",
+      "eventTime": "2025-11-24T03:30:17.292Z",
+      "eventName": "ObjectCreated:Put",
+      "userIdentity": {
+        "principalId": "AWS:AROAUJQRZ3U4NZKBGROUT:CognitoIdentityCredentials"
+      },
+      "requestParameters": {
+        "sourceIPAddress": "115.79.139.210"
+      },
+      "responseElements": {
+        "x-amz-request-id": "5691EQBSWSV1Z9RN",
+        "x-amz-id-2": "12/hAgpnRiKa81GRCF6VAzV/7Jq1+CIZx3oP9eiJH4ET2/QgHpq0TeRn8bhNIxrZORQnobG8L03ZNv/3MOXd/LgZxu9zFUlD"
+      },
+      "s3": {
+        "s3SchemaVersion": "1.0",
+        "configurationId": "tf-s3-lambda-20250618100029137100000002",
+        "bucket": {
+          "name": "corjl-user-upload-dev",
+          "ownerIdentity": {
+            "principalId": "ACJTN3QLBRFZL"
+          },
+          "arn": "arn:aws:s3:::corjl-user-upload-dev"
+        },
+        "object": {
+          "key": "uploads/font/us-west-2%3A44c239dd-3827-cfba-ff98-40f466c0d29b/brownstonelight.otf",
+          "size": 203796,
+          "eTag": "3a78ac37ce35ee857cd0dd5ef3347d83",
+          "sequencer": "006923D1492C71E97F"
+        }
+      }
+    }
+  ]
+}

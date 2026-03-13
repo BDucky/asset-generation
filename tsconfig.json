@@ -1,0 +1,35 @@
+{
+  "compilerOptions": {
+		"lib": ["es2022", "dom", "dom.iterable"],
+    "module": "commonjs",
+    "moduleResolution": "node",
+    "target": "es2020",
+    "strict": true,
+    "esModuleInterop": true,
+    "skipLibCheck": true,
+    "forceConsistentCasingInFileNames": true,
+    "experimentalDecorators": true,
+    "emitDecoratorMetadata": true,
+    "allowJs": true,
+    "outDir": "dist",
+    "rootDir": "./lambdas",
+    "baseUrl": "./lambdas",
+    "paths": {
+      "@/*": ["*"],
+      "@shared/*": ["shared/*"],
+      "@asset/*": ["asset/src/*"],
+      "@corjl1-output/*": ["corjl1-output/src/*"],
+      "@font-sentry/*": ["font-sentry/src/*"],
+      "@output/*": ["output/src/*"],
+      "@shape/*": ["shape/src/*"],
+      "@thumbs/*": ["thumbs/src/*"],
+      "@watermark/*": ["watermark/src/*"],
+      "@zip/*": ["zip/src/*"],
+      "@image-generation-server/*": ["image-generation-server/src/*"]
+    },
+  },
+  "include": [
+    "./lambdas/**/*.ts",
+    "./lambdas/**/*.js"
+  ],
+}

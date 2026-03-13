@@ -1,0 +1,38 @@
+{
+	"Records": [
+		{
+			"eventVersion": "2.1",
+			"eventSource": "aws:s3",
+			"awsRegion": "us-west-2",
+			"eventTime": "2021-06-11T17:28:05.686Z",
+			"eventName": "ObjectCreated:Put",
+			"userIdentity": {
+				"principalId": "AWS:AIDAQ3HL4HSWKIDBEEML5"
+			},
+			"requestParameters": {
+				"sourceIPAddress": "72.194.249.248"
+			},
+			"responseElements": {
+				"x-amz-request-id": "TKWQA3ZY3T3E15BA",
+				"x-amz-id-2": "LAV/KnPmpQAzaFdtvE55gnM2ooEViSWP5Ne7YFOSdvdWGgDNcKuzha/9I1gt8jSkJYVZDhR+rFlG04Xzz19N9mUp63voodV+"
+			},
+			"s3": {
+				"s3SchemaVersion": "1.0",
+				"configurationId": "s3UploadHandlerFunction",
+				"bucket": {
+					"name": "corjl-user-upload-dev",
+					"ownerIdentity": {
+						"principalId": "A3NRFXQK5QCC9I"
+					},
+					"arn": "arn:aws:s3:::corjl-user-upload-dev"
+				},
+				"object": {
+					"key": "uploads/image/GD01HHDZSMZNVD2EQHNXAYKD7Y0G/charming-flowers.jpeg",
+					"size": 13127313,
+					"eTag": "341ee4feced3e4f651e4f29f64456702",
+					"sequencer": "0060C39D20A02B6EA7"
+				}
+			}
+		}
+	]
+}

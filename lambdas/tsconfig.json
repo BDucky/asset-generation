@@ -1,0 +1,33 @@
+{
+  "compilerOptions": {
+		"lib": ["es2022", "dom", "dom.iterable"],
+    "target": "es2022",
+    "strict": true,
+    "preserveConstEnums": true,
+    "sourceMap": true,
+    "module": "commonjs",
+    "moduleResolution": "node",
+    "esModuleInterop": true,
+    "skipLibCheck": true,
+    "forceConsistentCasingInFileNames": true,
+    "baseUrl": "./",
+    "paths": {
+      "@shared/*": ["./shared/*"],
+      "@asset/*": ["./asset/src/*"],
+      "@corjl1-output/*": ["./corjl1-output/src/*"],
+      "@font-sentry/*": ["./font-sentry/src/*"],
+      "@output/*": ["./output/src/*"],
+      "@shape/*": ["./shape/src/*"],
+      "@thumbs/*": ["./thumbs/src/*"],
+      "@watermark/*": ["./watermark/src/*"],
+      "@zip/*": ["./zip/src/*"],
+      "@imports/*": ["./imports/src/*"],
+      "@image-generation-server/*": ["./image-generation-server/src/*"],
+      "*": [
+        "*",
+        "./node_modules/*"
+      ]
+    }
+  },
+  "exclude": ["node_modules", "**/*.test.ts"]
+}

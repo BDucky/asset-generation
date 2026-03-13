@@ -1,0 +1,38 @@
+{
+  "Records": [
+      {
+          "eventVersion": "2.1",
+          "eventSource": "aws:s3",
+          "awsRegion": "us-west-2",
+          "eventTime": "2025-05-15T08:50:53.766Z",
+          "eventName": "ObjectCreated:Put",
+          "userIdentity": {
+              "principalId": "AWS:AIDAUJQRZ3U4C7JBIHJAX"
+          },
+          "requestParameters": {
+              "sourceIPAddress": "115.79.139.210"
+          },
+          "responseElements": {
+              "x-amz-request-id": "10XFV8Y82MX07GDM",
+              "x-amz-id-2": "b/ydx5Z9XWUGO+lf75kjw3A6NBWx9E4MSDLjqRhO3Ff1hoQpumaR0NZaL6QLgPdw9D3iorBV6UnMRTs4UN0i9lypndEyRqA6"
+          },
+          "s3": {
+              "s3SchemaVersion": "1.0",
+              "configurationId": "tf-s3-lambda-20250515023307250000000007",
+              "bucket": {
+                  "name": "corjl-user-upload-dev",
+                  "ownerIdentity": {
+                      "principalId": "ACJTN3QLBRFZL"
+                  },
+                  "arn": "arn:aws:s3:::corjl-user-upload-dev"
+              },
+              "object": {
+                  "key": "imports/pdf/Turkey.pdf",
+                  "size": 755626,
+                  "eTag": "32f58b0d4647debf3bc867d5613df60f",
+                  "sequencer": "006825AAEDAA5A9D1B"
+              }
+          }
+      }
+  ]
+}

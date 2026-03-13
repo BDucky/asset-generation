@@ -1,0 +1,38 @@
+{
+  "Records": [
+    {
+      "eventVersion": "2.1",
+      "eventSource": "aws:s3",
+      "awsRegion": "us-east-1",
+      "eventTime": "2021-05-26T21:47:57.463Z",
+      "eventName": "ObjectCreated:Put",
+      "userIdentity": {
+        "principalId": "AWS:AIDAQ3HL4HSWKIDBEEML5"
+      },
+      "requestParameters": {
+        "sourceIPAddress": "72.194.249.248"
+      },
+      "responseElements": {
+        "x-amz-request-id": "0BRRTVYCJWWVHV1C",
+        "x-amz-id-2": "UW/IKuk4vwDu2cSQHqKlkW2AGLKR+liEhamkviT+tP43bf0d51Yx3/4MPaOYjPjzESJaiXTs/8yb9UwcCUo+eqX3L2hoJCdk"
+      },
+      "s3": {
+        "s3SchemaVersion": "1.0",
+        "configurationId": "s3UploadHandler",
+        "bucket": {
+          "name": "corjl-20-assets-amplify-test104812-envnuked",
+          "ownerIdentity": {
+            "principalId": "A3NRFXQK5QCC9I"
+          },
+          "arn": "arn:aws:s3:::corjl-20-assets-amplify-test104812-envnuked"
+        },
+        "object": {
+          "key": "uploads/Archive.zip",
+          "size": 3132301,
+          "eTag": "fe7fa206cb493817457ca483ee7f8ee1",
+          "sequencer": "0060AEC216F412351A"
+        }
+      }
+    }
+  ]
+}

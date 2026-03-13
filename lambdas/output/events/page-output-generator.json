@@ -1,0 +1,73 @@
+{
+  "DesignPage": {
+    "pageId": 1,
+    "bucket": "corjl-download-requests-dev",
+    "key": "output/GE01JBXXHYHV3CXY6DPXHS955GSQ/U01JY0CNDD2B5HGCKYGNESJP7F2/designPages/1",
+    "__typename": "DesignPageForFulfillment"
+  },
+  "OutputMeta": {
+    "designId": "DO01JVRFP82JCFBZ0SWNM4Z0XJNG",
+    "version": 0,
+    "outputId": "U01JY0CNDD2B5HGCKYGNESJP7F2",
+    "orderId": "O01JVRFNYVND71XJ7MDFGQM9FP7",
+    "orgId": "GE01JBXXHYHV3CXY6DPXHS955GSQ",
+    "creatorOrgId": "GD01JBXX97V8N0KZEZ0KKYV8PHZ7",
+    "designName": "#3614 3.5x5 po all design",
+    "source": "CORJL",
+    "process": "FULFILLMENT",
+    "outputUrl": null,
+    "checksum": "",
+    "thumbnail": null,
+    "status": "PROCESSING",
+    "printPageMap": [
+      {
+        "pageId": 4,
+        "resultFilePath": null,
+        "resultFileSize": null,
+        "pageStatus": null,
+        "printSide": "FRONT",
+        "__typename": "PrintPageInfo"
+      },
+      {
+        "pageId": 1,
+        "resultFilePath": null,
+        "resultFileSize": null,
+        "pageStatus": null,
+        "printSide": "BACK",
+        "__typename": "PrintPageInfo"
+      }
+    ],
+    "presetOptions": null,
+    "copies": 1,
+    "outputHeight": "1575.0",
+    "outputWidth": "1125.0",
+    "outputUnit": "inches",
+    "outputPixelsPerUnit": 300,
+    "outputPixelDensityUnit": "inches",
+    "outputPageBleed": "37.5",
+    "outputPageRows": 1,
+    "outputPageColumns": 1,
+    "multiplePerPage": "FALSE",
+    "flatten": true,
+    "scaleToFit": false,
+    "fitToEdge": false,
+    "showBleed": true,
+    "showTrimMarks": false,
+    "doubleSided": false,
+    "orientation": "PORTRAIT",
+    "reverseSheetOrder": false,
+    "backgroundTransparent": false,
+    "printInColor": true,
+    "title": "#3614 3.5x5 po all design",
+    "durationMbSeconds": 0,
+    "processorVersion": null,
+    "resultFileSize": 0,
+    "attemptCount": 1,
+    "pageFormat": "PDF",
+    "outputFormat": "PDF",
+    "notifyEmail": null,
+    "createdAt": "2025-06-18T02:07:37.795Z",
+    "updatedAt": "2025-06-18T02:07:37.795Z",
+    "__typename": "Output"
+  }
+}
