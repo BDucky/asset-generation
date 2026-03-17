@@ -2,7 +2,7 @@
 /* eslint-disable @typescript-eslint/no-empty-function */
 import { FabricObject, TextObject, TextGroupByStyle } from '@imports/types';
 import { detectBasicShape } from '@imports/services/shapesService';
-import { Rectangle } from '@imports/utils/Rectangle';
+import { Rectangle } from '@imports/utils/rectangle';
 import { fabric } from 'fabric';
 
 type ObjectPdf = {

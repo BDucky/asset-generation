@@ -1,5 +1,5 @@
 import { FabricObject } from '@imports/types';
-import { ExtendedTextObject } from './TextTypes';
+import { ExtendedTextObject } from './textTypes';
 
 /**
  * Factory for creating valid FabricObject instances with all required fields

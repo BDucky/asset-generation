@@ -2,7 +2,7 @@ import { fabric } from 'fabric';
 import { ObjectPdf } from './types';
 import { GeometryUtils } from './GeometryUtils';
 import { ColorUtils } from './ColorUtils';
-import { ExtendedTextObject, TextLine, ExtendedTextGroupByStyle } from './TextTypes';
+import { ExtendedTextObject, TextLine, ExtendedTextGroupByStyle } from './textTypes';
 
 export interface TextGroup {
   [key: string]: ExtendedTextObject[];

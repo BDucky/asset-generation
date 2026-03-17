@@ -5,7 +5,7 @@ import { ColorUtils } from './ColorUtils';
 import { PathProcessor } from './PathProcessor';
 import { TextProcessor, TextGroup } from './TextProcessor';
 import { ImageProcessor } from './ImageProcessor';
-import { ExtendedTextObject } from './TextTypes';
+import { ExtendedTextObject } from './textTypes';
 import { FabricObjectFactory } from './FabricObjectFactory';
 
 export interface PdfConverterOptions {

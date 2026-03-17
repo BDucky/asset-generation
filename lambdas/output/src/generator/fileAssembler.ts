@@ -6,6 +6,7 @@ import { prepareWorkingDir } from '@shared/helpers/utility';
 import { stripFirstDirectory, randomString, slug } from '@shared/helpers/string';
 import S3 from '@shared/services/s3';
 import * as gm from 'gm';
+import { TRIM_MARKS_SIZE } from '@shared/helpers/units';
 import { PdfFileAssembler } from '@output/generator/pdfFileAssembler';
 import { ImageFileAssembler } from '@output/generator/imageFileAssembler';
 import { SvgFileAssembler } from '@output/generator/svgFileAssembler';
@@ -57,7 +58,9 @@ export class FileAssembler {
       return await this.assembleImageFile(output, dirName);
     }
 
-    // When paper size differs from design size (no tiling), scale design to fit paper size
+    // When paper size differs from design size (no tiling), center design on paper canvas.
+    // The rendered page may include extra padding from trim marks and/or bleed, so we
+    // subtract that padding to recover the actual design dimensions before comparing.
     if (isImageFormat || isSvgFormat) {
       const paperWidth = Number(output.outputWidth);
       const paperHeight = Number(output.outputHeight);
@@ -65,26 +68,38 @@ export class FileAssembler {
       if (paperWidth > 0 && paperHeight > 0) {
         const designPageOutputPaths = this.getPageFilePaths(output.printPageMap);
         const firstPageBuffer = await S3.getBufferFile(designPageOutputPaths[0]);
-        let designWidth: number, designHeight: number;
+        let renderedWidth: number, renderedHeight: number;
 
         if (isSvgFormat) {
           const svgString = (firstPageBuffer as Buffer).toString('utf-8');
           const dims = getSvgDimensions(svgString);
-          designWidth = dims.width;
-          designHeight = dims.height;
+          renderedWidth = dims.width;
+          renderedHeight = dims.height;
         } else {
           const dims = await this.getImageDimensions(firstPageBuffer);
-          designWidth = dims.width;
-          designHeight = dims.height;
+          renderedWidth = dims.width;
+          renderedHeight = dims.height;
         }
+
+        // The page renderer adds padding for trim marks (TRIM_MARKS_SIZE) and bleed (pageBleed * 2).
+        // Subtract these to get the actual design dimensions for comparison with paper size.
+        let extraPadding = 0;
+        if (output.showTrimMarks) extraPadding += TRIM_MARKS_SIZE;
+        if (output.showBleed) extraPadding += Number(output.outputPageBleed ?? 0) * 2;
+        const designWidth = renderedWidth - extraPadding;
+        const designHeight = renderedHeight - extraPadding;
 
         const sizeDiffers = Math.abs(designWidth - paperWidth) > 1 || Math.abs(designHeight - paperHeight) > 1;
         if (sizeDiffers) {
-          console.log(`>>FileAssembler: paper size (${paperWidth}x${paperHeight}) differs from design size (${designWidth}x${designHeight}), centering design on paper`);
+          // Target canvas = paper size + the same extra padding, so trim marks and bleed
+          // stay visible around the design when centered on the larger paper.
+          const targetWidth = paperWidth + extraPadding;
+          const targetHeight = paperHeight + extraPadding;
+          console.log(`>>FileAssembler: paper (${paperWidth}x${paperHeight}) differs from design (${designWidth}x${designHeight}), centering on ${targetWidth}x${targetHeight}`);
           if (isImageFormat) {
-            return await this.assembleScaledImageZip(output, dirName, paperWidth, paperHeight);
+            return await this.assembleScaledImageZip(output, dirName, targetWidth, targetHeight);
           } else {
-            return await this.assembleScaledSvgZip(output, dirName, paperWidth, paperHeight);
+            return await this.assembleScaledSvgZip(output, dirName, targetWidth, targetHeight);
           }
         }
 

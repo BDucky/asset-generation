@@ -4,9 +4,9 @@ import { Context,  } from 'aws-lambda';
 const sentryConfig = {
   dsn: process.env.SENTRY_DSN,
   tracesSampleRate: parseFloat(process.env.SENTRY_TRACES_SAMPLE_RATE || "0"),
-  profilesSampleReate: parseFloat(process.env.SENTRY_PROFILES_SAMPLE_RATE || "0"), 
-  environment: process.env.SENTRY_ENVIRONMENT, 
-  enabled: process.env.SENTRY_ENABLED === 'true', 
+  profilesSampleReate: parseFloat(process.env.SENTRY_PROFILES_SAMPLE_RATE || "0"),
+  environment: process.env.SENTRY_ENVIRONMENT,
+  enabled: process.env.SENTRY_ENABLED === 'true',
 };
 
 // Sentry.AWSLambda.init(sentryConfig);
@@ -17,7 +17,16 @@ export class SentryService {
   public static awsLambdaWrapHandler<T>(fn: (event: T, context: Context) => Promise<any>) {
     return Sentry.AWSLambda.wrapHandler(fn);
   }
-  
+
+  /**
+   * Alias for awsLambdaWrapHandler — used by feature branch handlers
+   */
+  public static wrapHandler<TEvent = any, TResult = any>(
+    fn: (event: TEvent, context: Context) => Promise<TResult>
+  ) {
+    return SentryService.awsLambdaWrapHandler(fn);
+  }
+
   public static startTransaction(name: string) {
     // const transaction = Sentry.startTransaction({ name });
     return {
@@ -34,15 +43,15 @@ export class SentryService {
     // Sentry.setUser(params);
   }
 
-  public static captureException(context: Context, input: {
+  public static captureException(context: Context | undefined, input: {
     error: any,
     input: any,
     action: string,
   }) {
-    // Sentry.captureException(input.error, { 
+    // Sentry.captureException(input.error, {
     //   tags: {
-    //     arn: context.invokedFunctionArn,
-    //     time_left: context.getRemainingTimeInMillis(),
+    //     arn: context?.invokedFunctionArn,
+    //     time_left: context?.getRemainingTimeInMillis(),
     //     action: input.action,
     //   },
     //   extra: {
@@ -55,3 +64,5 @@ export class SentryService {
     Sentry.setContext(key, value);
   }
 }
+
+export default SentryService;
