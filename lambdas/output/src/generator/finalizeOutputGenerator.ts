@@ -65,8 +65,20 @@ export class FinalizeOutputGenerator {
         resultFilePaths = tiledPages.map((p) => p.resultFilePath ?? '');
         console.log(`Tiling: returning ${tiledPageCount} tiled pages individually (no zip)`);
       } else {
-        // Could not detect upstream tiling or single page — return all pages as-is
-        resultFilePaths = printPageMap.map((pageItem) => pageItem.resultFilePath ?? '');
+        // No upstream tiling detected — let FileAssembler handle tiling at finalize step
+        const assembled = await FileAssembler.assembleOutputFile(event);
+        if (assembled) {
+          assembledFilePath = assembled;
+          resultFilePaths = [assembledFilePath];
+          printPageMap.length = 0;
+          printPageMap.push({
+            pageId: 0,
+            resultFilePath: assembledFilePath,
+            pageStatus: OutputStatus.GENERATED,
+          } as PrintPageInfo);
+        } else {
+          resultFilePaths = printPageMap.map((pageItem) => pageItem.resultFilePath ?? '');
+        }
       }
     } else {
       // Also assemble when paper size is specified for image formats (centering may be needed even without tiling)

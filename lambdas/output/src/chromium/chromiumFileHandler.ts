@@ -534,24 +534,26 @@ export class ChromiumFileHandler {
     };
   }
   
-  private createTrimMarkLines(positions: TrimMarkPositions, newWidth: number, newHeight: number) {
+  private createTrimMarkLines(positions: TrimMarkPositions, newWidth: number, newHeight: number, bleedSize: number) {
     const { left, right, top, bottom } = positions;
+    // Match trimmarkService: shorter lines when bleed is present
+    const lineLength = bleedSize > 0 ? (TRIM_MARKS_SIZE / 2) : (TRIM_MARKS_SIZE * 2);
     const trimMarkLines = [
       // Top left corner
-      `line ${left},0 ${left},${top + (TRIM_MARKS_SIZE * 2)}`, // vertical line
-      `line 0,${top} ${left + (TRIM_MARKS_SIZE * 2)},${top}`, // horizontal line
-      
+      `line ${left},0 ${left},${top + lineLength}`, // vertical line
+      `line 0,${top} ${left + lineLength},${top}`, // horizontal line
+
       // Top right corner
-      `line ${right - 1},0 ${right - 1},${top + (TRIM_MARKS_SIZE * 2)}`, // vertical line
-      `line ${right - (TRIM_MARKS_SIZE * 2)},${top} ${newWidth},${top}`, // horizontal line
-      
+      `line ${right - 1},0 ${right - 1},${top + lineLength}`, // vertical line
+      `line ${right - lineLength},${top} ${newWidth},${top}`, // horizontal line
+
       // Bottom left corner
-      `line ${left},${bottom - (TRIM_MARKS_SIZE * 2)} ${left},${newHeight}`, // vertical line
-      `line 0,${bottom - 1} ${left + (TRIM_MARKS_SIZE * 2)},${bottom - 1}`, // horizontal line
-      
+      `line ${left},${bottom - lineLength} ${left},${newHeight}`, // vertical line
+      `line 0,${bottom - 1} ${left + lineLength},${bottom - 1}`, // horizontal line
+
       // Bottom right corner
-      `line ${right - 1},${bottom - (TRIM_MARKS_SIZE * 2)} ${right - 1},${newHeight}`, // vertical line
-      `line ${right - (TRIM_MARKS_SIZE * 2)},${bottom - 1} ${newWidth},${bottom - 1}` // horizontal line
+      `line ${right - 1},${bottom - lineLength} ${right - 1},${newHeight}`, // vertical line
+      `line ${right - lineLength},${bottom - 1} ${newWidth},${bottom - 1}` // horizontal line
     ];
     return trimMarkLines.join(' ');
   }
@@ -575,7 +577,7 @@ export class ChromiumFileHandler {
           const newWidth = size.width + TRIM_MARKS_SIZE;
           const newHeight = size.height + TRIM_MARKS_SIZE;
           const positions = this.calculateTrimMarkPositions(size, bleedSize);
-          const trimMarkLines = this.createTrimMarkLines(positions, newWidth, newHeight);
+          const trimMarkLines = this.createTrimMarkLines(positions, newWidth, newHeight, bleedSize);
           const tempImageFileTrimMarks = `${workingDirTmp}/${randomString(false, 5)}-trimmarks.${type}`;
           
           const bgColor = type === 'png' ? 'none' : '#ffffff';

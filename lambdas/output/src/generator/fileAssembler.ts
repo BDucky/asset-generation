@@ -6,6 +6,7 @@ import { prepareWorkingDir } from '@shared/helpers/utility';
 import { stripFirstDirectory, randomString, slug } from '@shared/helpers/string';
 import S3 from '@shared/services/s3';
 import * as gm from 'gm';
+import { TRIM_MARKS_SIZE } from '@shared/helpers/units';
 import { PdfFileAssembler } from '@output/generator/pdfFileAssembler';
 import { ImageFileAssembler } from '@output/generator/imageFileAssembler';
 import { SvgFileAssembler } from '@output/generator/svgFileAssembler';
@@ -56,8 +57,6 @@ export class FileAssembler {
     if (needsTiling && isImageFormat) {
       return await this.assembleImageFile(output, dirName);
     }
-
-    // When paper size differs from design size (no tiling), scale design to fit paper size
     if (isImageFormat || isSvgFormat) {
       const paperWidth = Number(output.outputWidth);
       const paperHeight = Number(output.outputHeight);
@@ -65,32 +64,49 @@ export class FileAssembler {
       if (paperWidth > 0 && paperHeight > 0) {
         const designPageOutputPaths = this.getPageFilePaths(output.printPageMap);
         const firstPageBuffer = await S3.getBufferFile(designPageOutputPaths[0]);
-        let designWidth: number, designHeight: number;
+        let renderedWidth: number, renderedHeight: number;
 
         if (isSvgFormat) {
           const svgString = (firstPageBuffer as Buffer).toString('utf-8');
           const dims = getSvgDimensions(svgString);
-          designWidth = dims.width;
-          designHeight = dims.height;
+          renderedWidth = dims.width;
+          renderedHeight = dims.height;
         } else {
           const dims = await this.getImageDimensions(firstPageBuffer);
-          designWidth = dims.width;
-          designHeight = dims.height;
+          renderedWidth = dims.width;
+          renderedHeight = dims.height;
         }
 
-        const sizeDiffers = Math.abs(designWidth - paperWidth) > 1 || Math.abs(designHeight - paperHeight) > 1;
-        if (sizeDiffers) {
-          console.log(`>>FileAssembler: paper size (${paperWidth}x${paperHeight}) differs from design size (${designWidth}x${designHeight}), centering design on paper`);
-          if (isImageFormat) {
-            return await this.assembleScaledImageZip(output, dirName, paperWidth, paperHeight);
-          } else {
-            return await this.assembleScaledSvgZip(output, dirName, paperWidth, paperHeight);
+        const bleedPadding = Number(output.outputPageBleed ?? 0) * 2;
+        const bleedTolerance = bleedPadding + TRIM_MARKS_SIZE;
+        const renderedMatchesPaper =
+          Math.abs(renderedWidth - paperWidth) <= bleedTolerance &&
+          Math.abs(renderedHeight - paperHeight) <= bleedTolerance;
+
+        if (renderedMatchesPaper) {
+          if (output.outputFormat === OutputFormat.ZIP) {
+            return await this.assembleZipFile(output, dirName);
           }
+          console.log(`>>FileAssembler: rendered (${renderedWidth}x${renderedHeight}) matches paper (${paperWidth}x${paperHeight}), skipping assembly`);
+          return null;
         }
-
-        // Paper size matches design size — no assembly needed
-        console.log(`>>FileAssembler: paper size matches design size, skipping assembly`);
-        return null;
+        
+        let extraPadding = 0;
+        if (output.showTrimMarks) extraPadding += TRIM_MARKS_SIZE;
+        if (output.showBleed) extraPadding += bleedPadding;
+        const designWidth = renderedWidth - extraPadding;
+        const designHeight = renderedHeight - extraPadding;
+        const frontendPadding = paperWidth - designWidth;
+        const rawPaperWidth = paperWidth - frontendPadding;
+        const rawPaperHeight = paperHeight - frontendPadding;
+        const targetWidth = rawPaperWidth + extraPadding;
+        const targetHeight = rawPaperHeight + extraPadding;
+        console.log(`>>FileAssembler: paper (${rawPaperWidth}x${rawPaperHeight}) differs from design (${designWidth}x${designHeight}), centering on ${targetWidth}x${targetHeight}`);
+        if (isImageFormat) {
+          return await this.assembleScaledImageZip(output, dirName, targetWidth, targetHeight);
+        } else {
+          return await this.assembleScaledSvgZip(output, dirName, targetWidth, targetHeight);
+        }
       }
     }
 
