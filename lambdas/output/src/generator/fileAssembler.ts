@@ -190,9 +190,38 @@ export class FileAssembler {
       return resultFilePath;
     }
 
-    // Multiple tiled pages — upload individually and update printPageMap
-    // so the caller returns them as individual pages (matching upstream tiling behavior).
     const designName = output.title;
+
+    // When the caller explicitly requested ZIP, produce a ZIP of the tiled pages.
+    if (output.outputFormat === OutputFormat.ZIP) {
+      const zip = new JSZip();
+      for (let i = 0; i < buffers.length; i++) {
+        zip.file(`${designName}-${i + 1}.${extension}`, buffers[i]);
+      }
+
+      const tmpFilename = randomString();
+      const tmpFilePath = WORKING_DIR + '/' + tmpFilename + '.zip';
+      await new Promise((resolve, reject) => {
+        zip.generateNodeStream({ type: 'nodebuffer', streamFiles: true })
+          .pipe(fs.createWriteStream(tmpFilePath))
+          .on('finish', () => resolve('done'))
+          .on('error', (error: unknown) => {
+            console.error(`FileAssembler.assembleImageFile(): Failed to create zip for design ${designName}. Error: `, error);
+            reject(error);
+          });
+      });
+
+      const outputZipPath = `public/${dirName}/${slug(designName)}-tiled.zip`;
+      await S3.uploadByFile(tmpFilePath, outputZipPath, 'application/zip');
+      const resultFilePath = stripFirstDirectory(outputZipPath);
+      fs.unlinkSync(tmpFilePath);
+
+      console.log(`>>FileAssembler.assembleImageFile(): done (zip of ${buffers.length} images) for designId ${output.designId}, resultFilePath = ${resultFilePath}`);
+      return resultFilePath;
+    }
+
+    // Non-ZIP: upload tiled pages individually and update printPageMap
+    // so the caller returns them as individual pages (matching upstream tiling behavior).
     output.printPageMap.length = 0;
     for (let i = 0; i < buffers.length; i++) {
       const outputPath = `public/${dirName}/${slug(designName)}-${i + 1}.${extension}`;
