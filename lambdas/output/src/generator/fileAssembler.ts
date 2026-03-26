@@ -1,7 +1,7 @@
 import * as fs from 'fs';
 import * as path from 'path';
 import JSZip from 'jszip';
-import { Output, OutputFormat, MultiplePerPage, PrintPageInfo } from '@shared/API';
+import { Output, OutputFormat, MultiplePerPage, PrintPageInfo, OutputStatus } from '@shared/API';
 import { prepareWorkingDir } from '@shared/helpers/utility';
 import { stripFirstDirectory, randomString, slug } from '@shared/helpers/string';
 import S3 from '@shared/services/s3';
@@ -91,17 +91,18 @@ export class FileAssembler {
           return null;
         }
         
-        let extraPadding = 0;
-        if (output.showTrimMarks) extraPadding += TRIM_MARKS_SIZE;
-        if (output.showBleed) extraPadding += bleedPadding;
-        const designWidth = renderedWidth - extraPadding;
-        const designHeight = renderedHeight - extraPadding;
-        const frontendPadding = paperWidth - designWidth;
-        const rawPaperWidth = paperWidth - frontendPadding;
-        const rawPaperHeight = paperHeight - frontendPadding;
-        const targetWidth = rawPaperWidth + extraPadding;
-        const targetHeight = rawPaperHeight + extraPadding;
-        console.log(`>>FileAssembler: paper (${rawPaperWidth}x${rawPaperHeight}) differs from design (${designWidth}x${designHeight}), centering on ${targetWidth}x${targetHeight}`);
+        // Target canvas = paper size + trim marks + bleed (matching what the renderer adds to the design)
+        let targetWidth = paperWidth;
+        let targetHeight = paperHeight;
+        if (output.showTrimMarks) {
+          targetWidth += TRIM_MARKS_SIZE;
+          targetHeight += TRIM_MARKS_SIZE;
+        }
+        if (output.showBleed) {
+          targetWidth += bleedPadding;
+          targetHeight += bleedPadding;
+        }
+        console.log(`>>FileAssembler: design (${renderedWidth}x${renderedHeight}) differs from paper, centering on ${targetWidth}x${targetHeight}`);
         if (isImageFormat) {
           return await this.assembleScaledImageZip(output, dirName, targetWidth, targetHeight);
         } else {
@@ -172,7 +173,7 @@ export class FileAssembler {
     return resultFilePath;
   }
 
-  private static async assembleImageFile(output: Output, dirName: string): Promise<string> {
+  private static async assembleImageFile(output: Output, dirName: string): Promise<string | null> {
     console.log(`>>FileAssembler.assembleImageFile(): starting for designId ${output.designId}`);
     prepareWorkingDir(WORKING_DIR, true);
 
@@ -189,31 +190,22 @@ export class FileAssembler {
       return resultFilePath;
     }
 
-    const zip = new JSZip();
+    // Multiple tiled pages — upload individually and update printPageMap
+    // so the caller returns them as individual pages (matching upstream tiling behavior).
     const designName = output.title;
+    output.printPageMap.length = 0;
     for (let i = 0; i < buffers.length; i++) {
-      zip.file(`${designName}-${i + 1}.${extension}`, buffers[i]);
+      const outputPath = `public/${dirName}/${slug(designName)}-${i + 1}.${extension}`;
+      await S3.uploadByContent(buffers[i], outputPath, contentType);
+      const resultFilePath = stripFirstDirectory(outputPath);
+      output.printPageMap.push({
+        pageId: i,
+        resultFilePath,
+        pageStatus: OutputStatus.GENERATED,
+      } as PrintPageInfo);
     }
-
-    const tmpFilename = randomString();
-    const tmpFilePath = WORKING_DIR + '/' + tmpFilename + '.zip';
-    await new Promise((resolve, reject) => {
-      zip.generateNodeStream({ type: 'nodebuffer', streamFiles: true })
-        .pipe(fs.createWriteStream(tmpFilePath))
-        .on('finish', () => resolve('done'))
-        .on('error', (error: unknown) => {
-          console.error(`FileAssembler.assembleImageFile(): Failed to create zip for design ${designName}. Error: `, error);
-          reject(error);
-        });
-    });
-
-    const outputZipPath = `public/${dirName}/${slug(designName)}-tiled.zip`;
-    await S3.uploadByFile(tmpFilePath, outputZipPath, 'application/zip');
-    const resultFilePath = stripFirstDirectory(outputZipPath);
-    fs.unlinkSync(tmpFilePath);
-
-    console.log(`>>FileAssembler.assembleImageFile(): done (zip of ${buffers.length} images) for designId ${output.designId}, resultFilePath = ${resultFilePath}`);
-    return resultFilePath;
+    console.log(`>>FileAssembler.assembleImageFile(): uploaded ${buffers.length} tiled images individually for designId ${output.designId}`);
+    return null;
   }
 
   private static async assembleSvgFile(output: Output, dirName: string): Promise<string> {
